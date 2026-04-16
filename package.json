@@ -1,0 +1,9 @@
+﻿{
+  "name": "ecoconnect",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EcoConnect waste pickup prototype",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

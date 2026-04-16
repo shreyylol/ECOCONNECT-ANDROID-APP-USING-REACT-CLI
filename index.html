@@ -1,0 +1,162 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EcoConnect | Waste Pickup Network</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Smart waste mobility</p>
+          <h1>EcoConnect</h1>
+        </div>
+        <div class="topbar-actions">
+          <div class="impact-chip">
+            <span>Pollution controlled</span>
+            <strong id="global-impact">0 kg CO2e</strong>
+          </div>
+          <button id="logout-button" class="ghost-button hidden">Logout</button>
+        </div>
+      </header>
+
+      <main id="app"></main>
+    </div>
+
+    <template id="auth-template">
+      <section class="hero-grid">
+        <div class="hero-card intro-card">
+          <p class="eyebrow">BlaBlaCar for circular pickup</p>
+          <h2>Match waste generators with nearby industries ready to collect.</h2>
+          <p class="lede">
+            AI-assisted segregation, live request tracking, WhatsApp-ready dispatch,
+            and dashboards for both sides of the pickup journey.
+          </p>
+          <div class="feature-stack">
+            <article>
+              <h3>For users</h3>
+              <p>Snap or manually classify waste, share location, and request pickup in minutes.</p>
+            </article>
+            <article>
+              <h3>For industries</h3>
+              <p>Receive matched requests, accept or reject them, and close collection jobs cleanly.</p>
+            </article>
+            <article>
+              <h3>For impact teams</h3>
+              <p>Track diversion, CO2e reduction, and collection completion across the network.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="hero-card auth-card">
+          <div class="tab-row">
+            <button class="tab active" data-auth-mode="login">Login</button>
+            <button class="tab" data-auth-mode="signup">Sign up</button>
+          </div>
+
+          <form id="auth-form" class="stack-form">
+            <label>
+              Full name
+              <input id="auth-name" type="text" placeholder="Aarav Sharma" class="hidden-input" />
+            </label>
+            <label>
+              Email
+              <input id="auth-email" type="email" placeholder="name@example.com" required />
+            </label>
+            <label>
+              Password
+              <input id="auth-password" type="password" placeholder="Enter password" required />
+            </label>
+            <label>
+              Interface
+              <select id="auth-role">
+                <option value="user">User</option>
+                <option value="industry">Industry</option>
+              </select>
+            </label>
+            <label id="industry-select-wrapper" class="hidden">
+              Industry profile
+              <select id="industry-select"></select>
+            </label>
+            <button type="submit" class="primary-button">Continue</button>
+          </form>
+
+          <div class="sample-login">
+            <p>Quick demo accounts</p>
+            <button data-demo="user" class="secondary-button">Demo user</button>
+            <button data-demo="industry" class="secondary-button">Demo industry</button>
+          </div>
+        </div>
+      </section>
+    </template>
+
+    <template id="user-template">
+      <section class="dashboard-grid">
+        <aside class="sidebar-card">
+          <p class="eyebrow">User console</p>
+          <h2 id="user-greeting"></h2>
+          <p class="muted">Move through separate pickup pages, then review everything in your profile dashboard.</p>
+          <div class="mini-stats" id="user-mini-stats"></div>
+          <button id="start-new-request" class="primary-button full-width">Start pickup flow</button>
+        </aside>
+
+        <section class="content-card flow-card">
+          <div id="user-flow"></div>
+        </section>
+      </section>
+    </template>
+
+    <template id="industry-template">
+      <section class="dashboard-grid industry-layout">
+        <aside class="sidebar-card">
+          <p class="eyebrow">Industry console</p>
+          <h2 id="industry-name"></h2>
+          <p id="industry-meta" class="muted"></p>
+          <div class="mini-stats" id="industry-mini-stats"></div>
+        </aside>
+
+        <section class="content-card">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Industry settings</p>
+              <h3>WhatsApp dispatch number</h3>
+            </div>
+          </div>
+          <div id="industry-settings"></div>
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Pickup queue</p>
+              <h3>Incoming requests</h3>
+            </div>
+          </div>
+          <div id="industry-requests" class="request-list"></div>
+        </section>
+      </section>
+    </template>
+
+    <template id="whatsapp-template">
+      <div class="modal-backdrop">
+        <div class="modal-card">
+          <p class="eyebrow">WhatsApp dispatch preview</p>
+          <h3>Pickup request ready to send</h3>
+          <div id="whatsapp-message" class="whatsapp-box"></div>
+          <div class="modal-actions">
+            <a id="whatsapp-send-link" class="primary-button" target="_blank" rel="noopener noreferrer">Manual fallback</a>
+            <button id="close-modal" class="ghost-button">Close</button>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
+
