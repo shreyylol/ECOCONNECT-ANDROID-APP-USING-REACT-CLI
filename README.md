@@ -1,60 +1,45 @@
-﻿# EcoConnect
+# EcoConnect
 
-EcoConnect is a front-end prototype for a waste pickup marketplace inspired by BlaBlaCar's discovery and request flow.
+EcoConnect is a React Native CLI + Node/Express + MongoDB prototype for waste pickup coordination between users and industries.
 
-## What is included
+## Structure
 
-- Login and signup with separate user and industry interfaces
-- AI-first waste segregation step with a manual fallback across 11 categories
-- Direct classification output instead of a meter-style result
-- Auto location request with nearby industry matching
-- WhatsApp pickup request preview tied to the selected industry's phone number
-- Industry acceptance, rejection, and collection completion flow
-- Pollution-controlled dashboard driven by completed pickups
-- LocalStorage-backed mock database so the full flow works without a backend
+- `frontend`: Android-focused React Native CLI client
+- `backend`: Express API with MongoDB models and pickup workflows
 
-## Files
+## Frontend highlights
 
-- `index.html`: app shell and templates
-- `styles.css`: visual system and responsive layout
-- `app.js`: application state, matching logic, dashboards, and request lifecycle
+- Separate pages for login, signup, AI segregation, manual waste selection, location permission, nearby industries, pickup request tracking, user dashboard, industry inbox, and industry dashboard
+- `react-native-paper` for UI, floating labels through Paper `TextInput`, avatars after login through `Avatar.Text`
+- `react-native-vector-icons` Font Awesome 5 usage
+- Lottie animations configured on every major screen
 
-## Demo accounts
+## Backend highlights
 
-- User: `user@ecoconnect.com` / `demo123`
-- Industry: `plastics@ecoconnect.com` / `industry123`
+- JWT auth for `user` and `industry` roles
+- Nearby industry discovery using waste type + user coordinates
+- Pickup request lifecycle: `pending -> accepted/rejected -> completed`
+- WhatsApp deep-link generation tied to the selected industry's number, with acceptance/rejection handled inside the industry-facing app interface
+- Pollution-controlled dashboard metrics based on completed pickups
 
-## Running locally
+## Important note about AI segregation
 
-Use npm:
+The backend includes an `ecoSavvyService` adapter shaped for the EcoSavvy model integration, but it currently uses a fallback classifier based on the uploaded filename. Replace that service with the actual inference pipeline from the referenced repository for production-quality waste recognition.
 
-```powershell
-cd "C:\Users\hp\Documents\New project"
-npm start
-```
+## Run backend
 
-Then open `http://localhost:3000`.
+1. Copy `backend/.env.example` to `backend/.env`
+2. Install dependencies in `backend`
+3. Start MongoDB
+4. Optional: run `npm run seed`
+5. Run `npm run dev`
 
-You can still open `index.html` directly in a browser if you want, but `npm start` is now the default local run command.
+## Run frontend
 
-## WhatsApp request flow
+1. Install dependencies in `frontend`
+2. Ensure the Android emulator can reach the backend at `10.0.2.2:5000`
+3. Run `npm run android`
 
-EcoConnect now asks for user consent and then opens WhatsApp with a prefilled message to the selected industry's number.
+## Suggested next step
 
-Notes:
-
-- The message is sent from the user's own WhatsApp account after consent.
-- Industry phone numbers in the app should stay in international format like `+919810001111`.
-- No WhatsApp Business API setup is required for this MVP flow.
-- The user still needs WhatsApp available on their device or browser in order to complete the send.
-
-## EcoSavvy integration note
-
-The AI segregation screen is intentionally shaped as an integration point for the EcoSavvy model referenced by the user. The current prototype uses filename-based inference so the experience is testable offline, but the result card is already structured to swap in a real inference response and display the detected category directly.
-
-## Recommended next backend steps
-
-1. Replace the localStorage store with a real database such as Supabase, Firebase, or PostgreSQL.
-2. Expose the EcoSavvy classifier through an API endpoint and return category, confidence, and remediation guidance.
-3. Connect the request lifecycle to the WhatsApp Business API later if you want server-side delivery or webhook callbacks.
-4. Add authenticated location-aware industry onboarding so each industry manages its own service area and supported waste categories.
+Initialize or verify the native Android shell in `frontend/android` with your local React Native CLI environment, then install the declared dependencies before building the APK in Android Studio.
