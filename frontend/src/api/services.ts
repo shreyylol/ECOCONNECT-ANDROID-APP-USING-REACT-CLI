@@ -22,6 +22,7 @@ export const requestApi = {
   create: (payload: Record<string, unknown>) => api.post('/requests', payload),
   mine: () => api.get('/requests/my'),
   forIndustry: () => api.get('/requests/industry'),
+  details: (requestId: string) => api.get(`/requests/${requestId}`),
   updateStatus: (requestId: string, status: string) =>
     api.patch(`/requests/${requestId}/status`, {status}),
   complete: (requestId: string) => api.patch(`/requests/${requestId}/complete`),
@@ -30,4 +31,8 @@ export const requestApi = {
 export const dashboardApi = {
   user: () => api.get('/dashboard/user'),
   industry: () => api.get('/dashboard/industry'),
+};
+
+export const categoryApi = {
+  list: () => api.get('/categories'),
 };

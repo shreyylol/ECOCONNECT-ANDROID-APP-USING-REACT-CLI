@@ -1,15 +1,28 @@
 # EcoConnect Frontend
 
-This folder contains the React Native CLI application code for EcoConnect.
+This is a React Native CLI Android app, built without Expo.
 
-## Current state
+## Included
 
-- App logic, navigation, screens, API layer, theming, Paper UI, Font Awesome icons, avatars, and Lottie usage are implemented here.
-- The native Android shell in `frontend/android` is still empty in this workspace and should be generated or synced with a React Native CLI scaffold before building an APK.
+- `android/` native project
+- `App.tsx` root app
+- `src/` application logic
+- `assets/` local animation asset
+- `navigation/`, `screens/`, `components/`, `services/`, `context/` top-level folders
 
-## Recommended setup
+## Main dependencies
 
-1. From `frontend`, initialize or restore the missing native shell with a React Native CLI scaffold.
-2. Install the dependencies listed in `frontend/package.json`.
-3. Link native modules as required by your React Native version.
-4. Open the Android project in Android Studio and build the APK after setting up the SDK.
+- `react-native`
+- `@react-navigation/*`
+- `react-native-paper`
+- `react-native-vector-icons`
+- `lottie-react-native`
+- `react-native-image-picker`
+- `react-native-geolocation-service`
+
+## Run
+
+1. Install dependencies with `npm install`
+2. Make sure the backend is running on `http://10.0.2.2:5000`
+3. Configure Android SDK path in `android/local.properties`
+4. Run `npx react-native run-android`

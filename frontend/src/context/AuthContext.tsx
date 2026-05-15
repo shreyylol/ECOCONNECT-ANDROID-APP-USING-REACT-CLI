@@ -10,6 +10,7 @@ type AuthUser = {
   fullName: string;
   role: 'user' | 'industry';
   avatarLabel: string;
+  avatarTone?: string;
   companyName?: string;
 };
 

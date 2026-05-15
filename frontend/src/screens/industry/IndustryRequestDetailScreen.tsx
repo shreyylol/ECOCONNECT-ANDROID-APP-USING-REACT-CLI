@@ -46,6 +46,7 @@ export const IndustryRequestDetailScreen = ({route, navigation}: any) => {
         <Text variant="bodyMedium">Quantity: {request.quantityKg} kg</Text>
         <Text variant="bodyMedium">Notes: {request.notes || 'No notes added'}</Text>
         <Text variant="bodyMedium">Status: {request.status}</Text>
+        <Text variant="bodyMedium">WhatsApp target: {request.industry?.whatsappNumber}</Text>
       </Surface>
       <Button mode="contained" loading={loading} disabled={request.status !== 'pending'} onPress={() => updateStatus('accepted')}>
         Accept request

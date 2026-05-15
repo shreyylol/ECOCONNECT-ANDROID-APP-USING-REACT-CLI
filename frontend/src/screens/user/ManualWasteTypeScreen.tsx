@@ -21,7 +21,14 @@ export const ManualWasteTypeScreen = ({navigation}: any) => {
           </Chip>
         ))}
       </View>
-      <Button mode="contained" onPress={() => navigation.navigate('LocationPermission', {category: selected})}>
+      <Button
+        mode="contained"
+        onPress={() =>
+          navigation.navigate('LocationPermission', {
+            category: selected,
+            classificationSource: 'manual',
+          })
+        }>
         Continue with {selected}
       </Button>
     </ScreenShell>

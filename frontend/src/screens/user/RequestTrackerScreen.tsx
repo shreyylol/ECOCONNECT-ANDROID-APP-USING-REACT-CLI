@@ -12,9 +12,13 @@ export const RequestTrackerScreen = ({navigation, route}: any) => {
 
   const fetchRequest = async () => {
     try {
-      const response = await requestApi.mine();
-      const current = response.data.requests.find((entry: any) => entry._id === requestId) || response.data.requests[0];
-      setRequest(current);
+      if (requestId) {
+        const response = await requestApi.details(requestId);
+        setRequest(response.data.request);
+      } else {
+        const response = await requestApi.mine();
+        setRequest(response.data.requests[0] || null);
+      }
     } catch (error: any) {
       Alert.alert('Status unavailable', error.response?.data?.message || 'Unable to fetch request status.');
     } finally {
@@ -24,6 +28,8 @@ export const RequestTrackerScreen = ({navigation, route}: any) => {
 
   useEffect(() => {
     fetchRequest();
+    const timer = setInterval(fetchRequest, 8000);
+    return () => clearInterval(timer);
   }, [requestId]);
 
   return (
@@ -39,6 +45,12 @@ export const RequestTrackerScreen = ({navigation, route}: any) => {
           <Text variant="bodyMedium">Quantity: {request.quantityKg} kg</Text>
           <Text variant="bodyMedium">Status: {request.status.toUpperCase()}</Text>
           <Text variant="bodyMedium">Impact saved: {request.estimatedPollutionSavedKg.toFixed(1)} kg</Text>
+          <Text variant="bodyMedium">Status updates</Text>
+          {request.statusHistory?.map((step: any) => (
+            <Text key={`${step.status}-${step.updatedAt}`} variant="bodySmall" style={styles.history}>
+              {step.status.toUpperCase()} - {new Date(step.updatedAt).toLocaleString()}
+            </Text>
+          ))}
         </Surface>
       ) : null}
       <Button mode="contained-tonal" onPress={fetchRequest}>
@@ -56,5 +68,8 @@ const styles = StyleSheet.create({
     padding: 16,
     borderRadius: 18,
     gap: 8,
+  },
+  history: {
+    color: '#5A726C',
   },
 });

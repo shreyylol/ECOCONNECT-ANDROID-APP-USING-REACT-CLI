@@ -31,6 +31,10 @@ const userSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
+    avatarTone: {
+      type: String,
+      default: '#D8F3E7',
+    },
     companyName: String,
     whatsappNumber: String,
     address: String,

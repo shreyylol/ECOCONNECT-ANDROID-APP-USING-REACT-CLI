@@ -62,7 +62,14 @@ export const AiSegregationScreen = ({navigation}: any) => {
           <Text variant="headlineSmall" style={styles.resultText}>
             {predictedCategory}
           </Text>
-          <Button mode="contained" onPress={() => navigation.navigate('LocationPermission', {category: predictedCategory})}>
+          <Button
+            mode="contained"
+            onPress={() =>
+              navigation.navigate('LocationPermission', {
+                category: predictedCategory,
+                classificationSource: 'ai',
+              })
+            }>
             Continue with this category
           </Button>
         </Surface>

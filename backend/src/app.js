@@ -5,6 +5,7 @@ const industryRoutes = require('./routes/industryRoutes');
 const requestRoutes = require('./routes/requestRoutes');
 const dashboardRoutes = require('./routes/dashboardRoutes');
 const mlRoutes = require('./routes/mlRoutes');
+const categoryRoutes = require('./routes/categoryRoutes');
 const {errorHandler, notFoundHandler} = require('./middleware/errorHandler');
 
 const app = express();
@@ -22,6 +23,7 @@ app.use('/api/industries', industryRoutes);
 app.use('/api/requests', requestRoutes);
 app.use('/api/dashboard', dashboardRoutes);
 app.use('/api/ml', mlRoutes);
+app.use('/api/categories', categoryRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);

@@ -7,7 +7,7 @@ import {Text} from 'react-native-paper';
 type Props = {
   title: string;
   subtitle: string;
-  animation: string;
+  animation: any;
   children: React.ReactNode;
 };
 
@@ -16,7 +16,7 @@ export const ScreenShell = ({title, subtitle, animation, children}: Props) => {
     <LinearGradient colors={['#F5F0E6', '#FFFFFF']} style={styles.gradient}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.hero}>
-          <LottieView source={{uri: animation}} autoPlay loop style={styles.animation} />
+          <LottieView source={animation} autoPlay loop style={styles.animation} />
           <Text variant="headlineMedium" style={styles.title}>
             {title}
           </Text>
@@ -42,6 +42,7 @@ const styles = StyleSheet.create({
   hero: {
     paddingTop: 8,
     alignItems: 'center',
+    gap: 8,
   },
   animation: {
     width: 190,

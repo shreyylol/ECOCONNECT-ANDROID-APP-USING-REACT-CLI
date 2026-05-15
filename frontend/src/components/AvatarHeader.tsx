@@ -7,19 +7,23 @@ type Props = {
   name: string;
   subtitle: string;
   icon?: string;
+  avatarLabel?: string;
+  avatarTone?: string;
 };
 
-export const AvatarHeader = ({name, subtitle, icon = 'leaf'}: Props) => {
-  const label = name
-    .split(' ')
-    .map(chunk => chunk[0])
-    .slice(0, 2)
-    .join('')
-    .toUpperCase();
+export const AvatarHeader = ({name, subtitle, icon = 'leaf', avatarLabel, avatarTone = '#D8F3E7'}: Props) => {
+  const label =
+    avatarLabel ||
+    name
+      .split(' ')
+      .map(chunk => chunk[0])
+      .slice(0, 2)
+      .join('')
+      .toUpperCase();
 
   return (
     <View style={styles.row}>
-      <Avatar.Text size={54} label={label} style={styles.avatar} />
+      <Avatar.Text size={54} label={label} style={[styles.avatar, {backgroundColor: avatarTone}]} />
       <View style={styles.copy}>
         <Text variant="titleLarge">{name}</Text>
         <Text variant="bodyMedium" style={styles.subtitle}>

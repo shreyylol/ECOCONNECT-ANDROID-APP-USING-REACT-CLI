@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import {Alert, PermissionsAndroid, Platform} from 'react-native';
 import Geolocation from 'react-native-geolocation-service';
 import {Button, Text} from 'react-native-paper';
@@ -8,6 +8,8 @@ import {PAGE_ANIMATIONS} from '@/constants/animations';
 export const LocationPermissionScreen = ({navigation, route}: any) => {
   const [loading, setLoading] = useState(false);
   const category = route.params?.category;
+  const classificationSource = route.params?.classificationSource || 'manual';
+  const didAutoRequest = useRef(false);
 
   const requestLocation = async () => {
     try {
@@ -24,6 +26,7 @@ export const LocationPermissionScreen = ({navigation, route}: any) => {
         position => {
           navigation.navigate('NearbyIndustries', {
             category,
+            classificationSource,
             latitude: position.coords.latitude,
             longitude: position.coords.longitude,
           });
@@ -41,6 +44,13 @@ export const LocationPermissionScreen = ({navigation, route}: any) => {
     }
   };
 
+  useEffect(() => {
+    if (!didAutoRequest.current) {
+      didAutoRequest.current = true;
+      requestLocation();
+    }
+  }, []);
+
   return (
     <ScreenShell
       title="Share your location"
@@ -50,7 +60,7 @@ export const LocationPermissionScreen = ({navigation, route}: any) => {
         Waste type selected: <Text variant="titleMedium">{category}</Text>
       </Text>
       <Button mode="contained" loading={loading} onPress={requestLocation}>
-        Allow and continue
+        Retry location access
       </Button>
     </ScreenShell>
   );

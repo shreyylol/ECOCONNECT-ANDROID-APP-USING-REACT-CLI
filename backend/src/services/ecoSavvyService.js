@@ -12,7 +12,7 @@ module.exports = {
     return {
       predictedCategory: match?.category || 'Plastic',
       modelSource:
-        'EcoSavvy adapter fallback. Replace this service with the cloned EcoSavvy inference pipeline for production use.',
+        'EcoSavvy adapter fallback. Connect this service to the Altafalam3/EcoSavvy inference repo or an exported API for production classification.',
     };
   },
 };

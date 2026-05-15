@@ -6,7 +6,7 @@ import {ScreenShell} from '@/components/ScreenShell';
 import {PAGE_ANIMATIONS} from '@/constants/animations';
 
 export const IndustryDetailScreen = ({navigation, route}: any) => {
-  const {industry, category, latitude, longitude} = route.params;
+  const {industry, category, latitude, longitude, classificationSource} = route.params;
   const [quantityKg, setQuantityKg] = useState('5');
   const [notes, setNotes] = useState('');
   const [loading, setLoading] = useState(false);
@@ -23,6 +23,7 @@ export const IndustryDetailScreen = ({navigation, route}: any) => {
           latitude,
           longitude,
         },
+        classificationSource,
       });
 
       const whatsappUrl = response.data.whatsappUrl;
@@ -47,6 +48,9 @@ export const IndustryDetailScreen = ({navigation, route}: any) => {
         <Text variant="titleMedium">{industry.companyName}</Text>
         <Text variant="bodyMedium">{industry.description}</Text>
         <Chip compact>{industry.distanceKm.toFixed(1)} km from you</Chip>
+        <Chip compact style={{alignSelf: 'flex-start'}}>
+          {category}
+        </Chip>
         <Text variant="bodyMedium">WhatsApp: {industry.whatsappNumber}</Text>
       </Surface>
       <TextInput label="Estimated waste quantity (kg)" mode="outlined" keyboardType="decimal-pad" value={quantityKg} onChangeText={setQuantityKg} />

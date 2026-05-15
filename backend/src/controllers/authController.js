@@ -11,10 +11,13 @@ const formatUser = user => ({
   role: user.role,
   phone: user.phone,
   avatarLabel: user.avatarLabel,
+  avatarTone: user.avatarTone,
   companyName: user.companyName,
 });
 
 const createToken = userId => jwt.sign({userId}, JWT_SECRET, {expiresIn: '7d'});
+
+const avatarPalette = ['#D8F3E7', '#DCEBFF', '#FFE8CC', '#F7D7E7', '#E4DEF9'];
 
 exports.register = async (req, res, next) => {
   try {
@@ -46,6 +49,7 @@ exports.register = async (req, res, next) => {
       .slice(0, 2)
       .join('')
       .toUpperCase();
+    const avatarTone = avatarPalette[fullName.length % avatarPalette.length];
 
     const user = await User.create({
       fullName,
@@ -54,6 +58,7 @@ exports.register = async (req, res, next) => {
       phone,
       role,
       avatarLabel,
+      avatarTone,
       companyName,
       whatsappNumber,
       address,

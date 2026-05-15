@@ -30,7 +30,13 @@ export const UserDashboardScreen = () => {
       title="Your impact dashboard"
       subtitle="Track completed pickups, acceptance progress, and total pollution reduction."
       animation={PAGE_ANIMATIONS.dashboard}>
-      <AvatarHeader name={user?.fullName || 'Eco User'} subtitle="Personal impact snapshot" icon="user-circle" />
+      <AvatarHeader
+        name={user?.fullName || 'Eco User'}
+        subtitle="Personal impact snapshot"
+        icon="user-circle"
+        avatarLabel={user?.avatarLabel}
+        avatarTone={user?.avatarTone}
+      />
       <View style={styles.grid}>
         <Card style={styles.card}>
           <Card.Content>
@@ -55,6 +61,20 @@ export const UserDashboardScreen = () => {
             <FontAwesome5 name="clock" size={16} color="#0E8F68" solid />
             <Text variant="bodyLarge">Pending requests: {summary?.pendingRequests ?? 0}</Text>
           </View>
+          <View style={styles.row}>
+            <FontAwesome5 name="weight" size={16} color="#0E8F68" solid />
+            <Text variant="bodyLarge">Waste collected: {(summary?.totalWasteCollectedKg ?? 0).toFixed(1)} kg</Text>
+          </View>
+        </Card.Content>
+      </Card>
+      <Card style={styles.fullCard}>
+        <Card.Content style={{gap: 8}}>
+          <Text variant="titleMedium">Top categories handled</Text>
+          {(summary?.topCategories || []).map((item: any) => (
+            <Text key={item.wasteType} variant="bodyLarge">
+              {item.wasteType}: {Number(item.quantityKg).toFixed(1)} kg
+            </Text>
+          ))}
         </Card.Content>
       </Card>
       <Button textColor="#B1493A" onPress={logout}>

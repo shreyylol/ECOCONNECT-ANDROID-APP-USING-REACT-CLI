@@ -9,7 +9,7 @@ import {PAGE_ANIMATIONS} from '@/constants/animations';
 export const NearbyIndustriesScreen = ({navigation, route}: any) => {
   const [industries, setIndustries] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
-  const {category, latitude, longitude} = route.params;
+  const {category, latitude, longitude, classificationSource} = route.params;
 
   useEffect(() => {
     const load = async () => {
@@ -43,6 +43,7 @@ export const NearbyIndustriesScreen = ({navigation, route}: any) => {
             navigation.navigate('IndustryDetail', {
               industry,
               category,
+              classificationSource,
               latitude,
               longitude,
             })

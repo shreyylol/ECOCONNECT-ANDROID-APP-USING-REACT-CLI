@@ -4,6 +4,9 @@
   "private": true,
   "description": "EcoConnect waste pickup prototype",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "frontend": "npm --prefix frontend start",
+    "android": "npm --prefix frontend run android",
+    "backend": "npm --prefix backend run dev"
   }
 }

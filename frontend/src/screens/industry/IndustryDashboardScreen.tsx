@@ -45,6 +45,17 @@ export const IndustryDashboardScreen = () => {
           <Text variant="bodyLarge">Accepted: {summary?.acceptedRequests ?? 0}</Text>
           <Text variant="bodyLarge">Pending: {summary?.pendingRequests ?? 0}</Text>
           <Text variant="bodyLarge">Rejected: {summary?.rejectedRequests ?? 0}</Text>
+          <Text variant="bodyLarge">Waste collected: {(summary?.totalWasteCollectedKg ?? 0).toFixed(1)} kg</Text>
+        </Card.Content>
+      </Card>
+      <Card>
+        <Card.Content style={{gap: 8}}>
+          <Text variant="titleMedium">Top collected categories</Text>
+          {(summary?.topCategories || []).map((item: any) => (
+            <Text key={item.wasteType} variant="bodyLarge">
+              {item.wasteType}: {Number(item.quantityKg).toFixed(1)} kg
+            </Text>
+          ))}
         </Card.Content>
       </Card>
     </ScreenShell>

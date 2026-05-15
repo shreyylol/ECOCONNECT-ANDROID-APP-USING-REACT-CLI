@@ -25,6 +25,8 @@ export const IndustryRequestsScreen = ({navigation}: any) => {
 
   useEffect(() => {
     load();
+    const timer = setInterval(load, 8000);
+    return () => clearInterval(timer);
   }, []);
 
   return (
@@ -32,7 +34,13 @@ export const IndustryRequestsScreen = ({navigation}: any) => {
       title="Industry pickup inbox"
       subtitle="Accept or reject requests from nearby users, then mark collection as finished when the waste has been received."
       animation={PAGE_ANIMATIONS.industry}>
-      <AvatarHeader name={user?.companyName || user?.fullName || 'Industry'} subtitle="Collector interface" icon="industry" />
+      <AvatarHeader
+        name={user?.companyName || user?.fullName || 'Industry'}
+        subtitle="Collector interface"
+        icon="industry"
+        avatarLabel={user?.avatarLabel}
+        avatarTone={user?.avatarTone}
+      />
       <Button mode="contained-tonal" onPress={load}>
         Refresh requests
       </Button>
@@ -42,7 +50,7 @@ export const IndustryRequestsScreen = ({navigation}: any) => {
           <Card.Content style={{gap: 8}}>
             <Text variant="titleMedium">{item.user?.fullName}</Text>
             <Text variant="bodyMedium">
-              {item.wasteType} • {item.quantityKg} kg
+              {item.wasteType} - {item.quantityKg} kg
             </Text>
             <Chip compact>{item.status}</Chip>
             <Button mode="contained" onPress={() => navigation.navigate('IndustryRequestDetail', {request: item})}>
