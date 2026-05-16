@@ -33,6 +33,9 @@ jobs:
           java-version: 17
           cache: gradle
 
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
@@ -42,13 +45,33 @@ jobs:
         working-directory: frontend
         run: npm install
 
+      - name: Accept Android SDK licenses and install required packages
+        run: |
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0" "ndk;26.1.10909125"
+
+      - name: Generate Gradle wrapper on CI
+        working-directory: frontend/android
+        run: gradle wrapper --gradle-version 8.6 --no-daemon
+
       - name: Build debug APK
         working-directory: frontend/android
-        run: gradle assembleDebug --no-daemon
+        run: ./gradlew assembleDebug --stacktrace --no-daemon
 
       - name: Upload debug APK
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: ecoconnect-debug-apk
           path: frontend/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+
+      - name: Upload Gradle reports on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gradle-failure-reports
+          path: |
+            frontend/android/build/reports
+            frontend/android/app/build/reports
+          if-no-files-found: ignore
